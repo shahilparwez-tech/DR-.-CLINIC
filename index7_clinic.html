@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZANTA CLINIC </title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alumni+Sans+SC:wght@400;500;600;700&family=alumni+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        alumni: ['Alumni Sans SC', 'sans-serif']
+                    },
+                    colors: {
+                        primary: '#6f8567',
+                        lightgreen: '#e7ebe4'
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up 600ms ease forwards'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* small utilities not in Tailwind CDN (optional polish) */
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        /* simple scroll reveal helper classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* floating whatsapp button */
+        .whatsapp-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 60;
+            border-radius: 9999px;
+            padding: 14px 16px;
+            background: #25D366;
+            color: white;
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.18);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-4px);
+            transition: transform .18s ease
+        }
+
+        /* subtle bounce for CTA */
+        @keyframes floaty {
+            0% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-6px)
+            }
+
+            100% {
+                transform: translateY(0)
+            }
+        }
+
+        /* Smooth floating animation */
+        @keyframes float-soft {
+            0% {
+                transform: translateY(0px) translateX(0px);
+            }
+
+            25% {
+                transform: translateY(-10px) translateX(4px);
+            }
+
+            50% {
+                transform: translateY(6px) translateX(-4px);
+            }
+
+            75% {
+                transform: translateY(-8px) translateX(2px);
+            }
+
+            100% {
+                transform: translateY(0px) translateX(0px);
+            }
+        }
+
+        /* Apply animation */
+        .float-soft {
+            animation: float-soft 4s ease-in-out infinite;
+        }
+
+        /* Delay Classes */
+        .animation-delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .animation-delay-900 {
+            animation-delay: 0.9s;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-3000 {
+            animation-delay: 3s;
+        }
+    </style>
+
+</head>
+
+<body class="font-sans text-gray-800 bg-white" >
+
+    <!-- NAVBAR (fixed + blur) -->
+    <header class="fixed w-full top-0 left-0 z-50 glass shadow">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+            <div class="flex items-center gap-3">
+                <img class="h-12 rounded-full"
+                    src="https://avatars.mds.yandex.net/i?id=8c0dd8e25f6a94f4951ed2478580adca332f7bfd-10785962-images-thumbs&n=13"
+                    alt="">
+                <div class="font-alumni text-4xl text-primary font-semibold">ZANTA </div>
+                <div class="font-alumni text-4xl text-primary font-semibold">CLINIC</div>
+            </div>
+
+            <!-- desktop menu -->
+            <nav class="hidden md:block">
+                <ul class="flex items-center gap-8 font-alumni text-2xl text-gray-700">
+
+                    <li>
+                        <a href="#" class="relative inline-block group hover:text-primary">
+                            Home
+                            <span class="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-primary 
+                transition-[width] duration-700 ease-in-out 
+                group-hover:w-full"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#about" class="relative inline-block group hover:text-primary">
+                            About
+                            <span class="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-primary 
+                transition-[width] duration-700 ease-in-out 
+                group-hover:w-full"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#treatments" class="relative inline-block group hover:text-primary">
+                            Treatments
+                            <span class="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-primary 
+                transition-[width] duration-700 ease-in-out 
+                group-hover:w-full"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#programs" class="relative inline-block group hover:text-primary">
+                            Programs
+                            <span class="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-primary 
+                transition-[width] duration-700 ease-in-out 
+                group-hover:w-full"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#doctors" class="relative inline-block group hover:text-primary">
+                            Doctors
+                            <span class="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-primary 
+                transition-[width] duration-700 ease-in-out 
+                group-hover:w-full"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact" class="relative inline-block group hover:text-primary">
+                            Contact
+                            <span class="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-primary 
+                transition-[width] duration-700 ease-in-out 
+                group-hover:w-full"></span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- actions -->
+            <div class="flex items-center gap-4">
+                <a href="#appointment"
+                    class="hidden md:inline-block px-5 py-2 bg-primary text-white text-2xl rounded-lg font-alumni shadow hover:shadow-lg transition">Book
+                    Now</a>
+
+                <!-- mobile menu button -->
+                <button id="mobileBtn" class="md:hidden p-2 rounded-md bg-white border shadow-sm">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- mobile menu panel -->
+        <div id="mobileMenu" class="md:hidden hidden">
+            <div class="px-6 pb-6">
+                <ul class="space-y-3 font-alumni text-lg">
+                    <li><a href="#home" class="block py-2">Home</a></li>
+                    <li><a href="#about" class="block py-2">About</a></li>
+                    <li><a href="#treatments" class="block py-2">Treatments</a></li>
+                    <li><a href="#programs" class="block py-2">Programs</a></li>
+                    <li><a href="#doctors" class="block py-2">Doctors</a></li>
+                    <li><a href="#contact" class="block py-2">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="bg-lightgreen  py-28 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+            <div class="text-center md:text-left">
+                <h1 class="font-alumni text-6xl md:text-8xl   text-primary leading-tight">WELCOME TO
+                    <br />ZANTA CLINIC
+                </h1>
+                <p class="font-alumni text-2xl md:text-2xl  mt-8 max-w-xl ">Holistic, science-informed care
+                    with personalised treatment plans — restoring balance and vitality.</p>
+
+                <div class="mt-8 flex items-center gap-4 justify-center md:justify-start">
+                    <a href="#appointment"
+                        class="inline-block px-9 py-3 bg-primary text-white rounded-lg font-alumni  text-3xl shadow  animate-pulse">Book
+                        Appointment</a>
+                    <a href="#about"
+                        class=" inline-block text-3xl  px-6 py-3 text-primary font-semibold rounded-lg font-alumni">LEARN
+                        MORE</a>
+                </div>
+
+
+            </div>
+
+            <div class="relative">
+                <!-- decorative floating medical icons -->
+                <div class="absolute -right-10 -top-10 flex flex-col space-y-6">
+
+                    <!-- Icon 1 -->
+                    <div class="w-8 h-12 mt-12 float-soft animation-delay-200 ">
+                        <img class="w-full h-full" src="blood.png" alt="">
+                    </div>
+
+                    <!-- Icon 2 -->
+                    <div class="w-6 h-10 float-soft animation-delay-900">
+                        <img class="w-full h-full" src="injection.png" alt="">
+                    </div>
+
+                    <!-- Icon 3 -->
+                    <div class="w-5 h-9 float-soft animation-delay-2000">
+                        <img class="w-full h-full" src="stethoscope.png" alt="">
+                    </div>
+
+                    <!-- Icon 4 -->
+                    <div class="w-5 h-9 float-soft animation-delay-3000">
+                        <img class="w-full h-full" src="pill.png" alt="">
+                    </div>
+
+                </div>
+
+                <img src="https://qtxasset.com/quartz/qcloud2/media/image/americanspa/1565983226/shutterstock_267855878.jpg?VersionId=q9jLgYtkFwJQC8O08nVhoE0L8RWMmKw4"
+                    alt="clinic-illustration" class="w-full  mx-auto rounded-xl shadow-lg reveal  " />
+            </div>
+
+        </div>
+
+        <!-- <div class="w-full bg-lightgreen   ">
+            <ul class="flex justify-evenly">
+                <li class="text-4xl text-primary ">SKIN</li>
+                <li class="text-4xl  text-primary ">HAIR</li>
+                <li class="text-4xl  text-primary ">EAR</li>
+                <li class="text-4xl  text-primary ">EYES</li>
+            </ul>
+            </p>
+        </div> -->
+    </section>
+
+    <div class="w-full bg-[#dfe5dd] py-3  ">
+        <p class="font-alumni flex justify-center  text-3xl leading-relaxed">
+          <span class="text-red-500"> Every Thursday</span> , get a full consultation for just  .<span class="text-red-500">₹10</span>  — our special weekly offer for everyone.
+        </p>
+    </div>
+
+    <!-- ICON ROW (kept from earlier) -->
+    <section class="py-16 bg-white">
+        <div class=" mx-auto px-6 grid grid-cols-2 md:grid-cols-6 gap-10 text-center">
+            <div class="reveal">
+                <div
+                    class="w-24 h-20 mx-auto bg-primary rounded-2xl flex items-center justify-center text-3xl text-white animate-bounce">
+                    🌿</div>
+                <p class="font-alumni mt-3">Our Approach</p>
+            </div>
+            <div class="reveal">
+                <div
+                    class="w-24 h-20 mx-auto bg-primary rounded-2xl flex items-center justify-center text-3xl text-white animate-bounce">
+                    ⚗️</div>
+                <p class="font-alumni mt-3">Principles</p>
+            </div>
+            <div class="reveal">
+                <div
+                    class="w-24 h-20 mx-auto bg-primary rounded-2xl flex items-center justify-center text-3xl text-white animate-bounce">
+                    🩺</div>
+                <p class="font-alumni mt-3">Programs</p>
+            </div>
+            <div class="reveal">
+                <div
+                    class="w-24 h-20 mx-auto bg-primary rounded-2xl flex items-center justify-center text-3xl text-white animate-bounce">
+                    🌱</div>
+                <p class="font-alumni mt-3">First Visit</p>
+            </div>
+            <div class="reveal">
+                <div
+                    class="w-24 h-20 mx-auto bg-primary rounded-2xl flex items-center justify-center text-3xl text-white animate-bounce">
+                    👥</div>
+                <p class="font-alumni mt-3">Our Team</p>
+            </div>
+             <div class="reveal">
+                <div
+                    class="w-24 h-20 mx-auto bg-primary rounded-2xl flex items-center justify-center text-3xl text-white animate-bounce">
+                    🌱</div>
+                <p class="font-alumni mt-3">First Visit</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-[#e7ebe4]">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <h2 class="font-alumni text-4xl md:text-7xl text-primary">ABOUT OUR CLINIC</h2>
+                <p class="font-alumni text-2xl mt-4 leading-relaxed">For over 30 years our Vancouver Naturopathic
+                    Clinic has offered holistic, natural and science-based healthcare. We focus on root-cause
+                    investigation and personalised plans to restore health and vitality.</p>
+                <p class="font-alumni text-2xl mt-4 leading-relaxed">Our team includes experienced naturopathic
+                    doctors, herbalists, nutritionists and licensed therapists — working together to support your
+                    healing journey.</p>
+
+                <div class="mt-6 flex gap-4">
+                    <a href="#contact"
+                        class="px-5 py-3 bg-primary text-3xl text-white rounded-md font-alumni animate-pulse">Contact
+                        Us</a>
+                    <a href="#treatments" class="px-5 py-3  text-3xl rounded-md font-alumni">View Treatments</a>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1d0f7f2d8f4a0a7f2b6a2f9d1e2b2c3d"
+                    alt="clinic team" class="w-full rounded-xl shadow-lg object-cover " />
+            </div>
+        </div>
+    </section>
+
+    <!-- TREATMENTS -->
+    <section id="treatments" class="py-24 bg-white">
+        <div class=" mx-auto px-6 text-center">
+            <h2 class="font-alumni text-primary text-4xl md:text-7xl">OUR TREATMENTS</h2>
+            <p class="font-alumni text-3xl  mt-3">Natural, effective and evidence-informed therapies.</p>
+
+            <div class="mt-10 grid md:grid-cols-4 gap-8">
+                <article class="reveal bg-lightgreen p-6 rounded-xl shadow hover:shadow-lg transition">
+                    <h3 class="font-alumni text-3xl ">Acupuncture</h3>
+                    <p class="font-alumni  text-xl mt-3">Restore energy flow, reduce pain, and support healing.
+                    </p>
+                </article>
+                <article class="reveal bg-lightgreen p-6 rounded-xl shadow hover:shadow-lg transition">
+                    <h3 class="font-alumni text-3xl ">Acupuncture</h3>
+                    <p class="font-alumni text-xl mt-3">Restore energy flow, reduce pain, and support healing.
+                    </p>
+                </article>
+
+
+                <article class="reveal bg-lightgreen p-6 rounded-xl shadow hover:shadow-lg transition">
+                    <h3 class="font-alumni text-3xl ">Herbal Medicine</h3>
+                    <p class="font-alumni text-xl mt-3">Personalised herbal formulas to address specific
+                        imbalances.</p>
+                </article>
+
+                <article class="reveal bg-lightgreen p-6 rounded-xl shadow hover:shadow-lg transition">
+                    <h3 class="font-alumni text-3xl ">Nutrition Therapy</h3>
+                    <p class="font-alumni text-xl mt-3">Food-first strategies to rebalance metabolism and
+                        digestion.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs" class="py-24 bg-[#e7ebe4]">
+        <div class=" mx-auto px-6 text-center">
+            <h2 class="font-alumni text-4xl text-primary md:text-7xl">HEALTH PROGRAMS</h2>
+            <p class="font-alumni text-3xl  mt-3">Structured programs to support lasting change.</p>
+
+            <div class="mt-10 grid md:grid-cols-4 gap-8">
+                <div class="reveal bg-white p-6 rounded-xl shadow">
+                    <h4 class="font-alumni text-3xl">Detox Program</h4>
+                    <p class="font-alumni text-xl text-gray-600 mt-3">Gentle, evidence-based detox protocols.</p>
+                </div>
+                <div class="reveal bg-white p-6 rounded-xl shadow">
+                    <h4 class="font-alumni text-3xl">Detox Program</h4>
+                    <p class="font-alumni text-xl text-gray-600 mt-3">Gentle, evidence-based detox protocols.</p>
+                </div>
+
+                <div class="reveal bg-white p-6 rounded-xl shadow">
+                    <h4 class="font-alumni text-3xl">Stress Relief Plan</h4>
+                    <p class="font-alumni text-xl text-gray-600 mt-3">Lifestyle, herbal and counselling support for
+                        adrenal
+                        health.</p>
+                </div>
+
+                <div class="reveal bg-white p-6 rounded-xl shadow">
+                    <h4 class="font-alumni text-3xl">Gut Repair Protocol</h4>
+                    <p class="font-alumni text-xl text-gray-600 mt-3">Restore microbiome balance & improve digestion.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="py-24 bg-white">
+        <div class=" mx-auto px-6 text-center">
+            <h2 class="font-alumni text-4xl text-primary md:text-7xl">WHY CHOOSE US</h2>
+
+            <div class="mt-10 grid md:grid-cols-4 gap-8">
+                <div class="reveal p-6">
+                    <div class="text-7xl">🌿</div>
+                    <p class="font-alumni text-2xl mt-3">Natural & holistic</p>
+                </div>
+
+                <div class="reveal p-6">
+                    <div class="text-7xl">🧪</div>
+                    <p class="font-alumni text-2xl mt-3">Lab-supported diagnostics</p>
+                </div>
+
+                <div class="reveal p-6">
+                    <div class="text-7xl">👩‍⚕️</div>
+                    <p class="font-alumni text-2xl mt-3">Experienced team</p>
+                </div>
+
+                <div class="reveal p-6">
+                    <div class="text-7xl">❤️</div>
+                    <p class="font-alumni text-2xl mt-3">Personalized plans</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section id="doctors" class="py-24 bg-[#e7ebe4]">
+        <div class=" mx-auto px-6 text-center">
+            <h2 class="font-alumni text-4xl text-primary md:text-7xl">OUR DOCTORS</h2>
+
+            <div class="mt-10 grid md:grid-cols-3 gap-8">
+                <div class="reveal bg-white p-6 rounded-xl shadow text-center">
+                    <img src=""
+                        class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-white -mt-16 shadow-lg" />
+                    <h4 class="font-alumni text-3xl mt-6">Dr. MD AHMAD ALI</h4>
+                    <p class="font-alumni text-gray-600">Naturopathic Doctor</p>
+                </div>
+
+                <div class="reveal bg-white p-6 rounded-xl shadow text-center">
+                    <img src=""
+                        class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-white -mt-16 shadow-lg" />
+                    <h4 class="font-alumni text-3xl mt-6">Dr. MD AHMAD ALI</h4>
+                    <p class="font-alumni text-gray-600">Herbal Specialist</p>
+                </div>
+
+                <div class="reveal bg-white p-6 rounded-xl shadow text-center">
+                    <img src=""
+                        class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-white -mt-16 shadow-lg" />
+                    <h4 class="font-alumni text-3xl mt-6">Dr. MD AHMAD ALI</h4>
+                    <p class="font-alumni text-gray-600">Acupuncture Specialist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-white">
+        <div class=" mx-auto px-6 text-center">
+            <h2 class="font-alumni text-4xl text-primary md:text-7xl">PATIENT REVIEW'S</h2>
+
+            <div class="mt-10 grid md:grid-cols-3 gap-8">
+                <blockquote class="reveal p-6 border bg-lightgreen  rounded-xl shadow-sm">
+                    <p class="font-alumni text-2xl">“Amazing care — I feel stronger, calmer and more energetic.”</p>
+                    <cite class="block mt-4 font-alumni">— Sarah M.</cite>
+                </blockquote>
+
+                <blockquote class="reveal p-6 border bg-lightgreen rounded-xl shadow-sm">
+                    <p class="font-alumni text-2xl">“Their personalised approach changed my life.”</p>
+                    <cite class="block mt-4 font-alumni">— Daniel S.</cite>
+                </blockquote>
+
+                <blockquote class="reveal p-6 border bg-lightgreen rounded-xl shadow-sm">
+                    <p class="font-alumni text-2xl">“Professional, compassionate and effective.”</p>
+                    <cite class="block mt-4 font-alumni ">— Emily R.</cite>
+                </blockquote>
+
+                <blockquote class="reveal p-6 border bg-lightgreen  rounded-xl shadow-sm">
+                    <p class="font-alumni text-2xl">“Amazing care — I feel stronger, calmer and more energetic.”</p>
+                    <cite class="block mt-4 font-alumni">— Sarah M.</cite>
+                </blockquote>
+
+                <blockquote class="reveal p-6 border bg-lightgreen rounded-xl shadow-sm">
+                    <p class="font-alumni text-2xl">“Their personalised approach changed my life.”</p>
+                    <cite class="block mt-4 font-alumni">— Daniel S.</cite>
+                </blockquote>
+
+                <blockquote class="reveal p-6 border bg-lightgreen rounded-xl shadow-sm">
+                    <p class="font-alumni text-xl">“Professional, compassionate and effective.”</p>
+                    <cite class="block mt-4 font-alumni ">— Emily R.</cite>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT FORM -->
+    <section id="appointment" class="py-24 bg-[#e7ebe4]">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="font-alumni text-7xl text-primary text-center">BOOK AN APPOINTMENT</h2>
+
+            <form id="appointmentForm" class="mt-8 grid md:grid-cols-2 gap-4 bg-white p-8 rounded-xl shadow">
+                <input type="text" name="name" placeholder="Full name"
+                    class="p-3  text-xl border rounded-md font-alumni" required>
+                <input type="email" name="email" placeholder="Email" class="p-3 text-xl border rounded-md font-alumni"
+                    required>
+                <input type="date" name="date" placeholder="date" class="p-3 text-xl border rounded-md font-alumni"
+                    required>
+                <input type="tel" name="phone" placeholder="Phone no:" class="p-3 text-xl border rounded-md font-alumni"
+                    required>
+                <select name="service" class="p-3 text-xl border rounded-md font-alumni">
+                    <option>Preferred Service</option>
+                    <option>Acupuncture</option>
+                    <option>Herbal Medicine</option>
+                    <option>Nutrition Therapy</option>
+                </select>
+                <textarea name="message" rows="3" placeholder="Message ..."
+                    class="md:col-span-2 p-3 text-xl border rounded-md font-alumni"></textarea>
+                <button type="submit" class="md:col-span-2 bg-primary text-white py-3 rounded-md">Submit
+                    Request</button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-2 bg-white">
+        <div class=" mx-auto px-6">
+            <h2 class="font-alumni text-7xl text-primary text-center">CLINIC GALLERY</h2>
+
+            <div class="mt-8 grid grid-cols-12 gap-6">
+
+                <div class="col-span-12 md:col-span-8">
+                    <img src="https://avatars.mds.yandex.net/get-altay/9776062/2a0000018dc56c268660b407ddfae958ecc4/XXL_height"
+                        class="rounded-xl shadow-lg w-full h-[300px] object-cover" />
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <img src="https://avatars.mds.yandex.net/get-altay/9776062/2a0000018dc56c268660b407ddfae958ecc4/XXL_height"
+                        class="rounded-xl shadow-lg w-full h-[300px] object-cover" />
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <img src="https://avatars.mds.yandex.net/get-altay/9776062/2a0000018dc56c268660b407ddfae958ecc4/XXL_height"
+                        class="rounded-xl shadow-lg w-full h-[300px] object-cover" />
+                </div>
+
+                <div class="col-span-12 md:col-span-8">
+                    <img src="https://avatars.mds.yandex.net/get-altay/9776062/2a0000018dc56c268660b407ddfae958ecc4/XXL_height"
+                        class="rounded-xl shadow-lg w-full h-[300px] object-cover" />
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <img src="https://avatars.mds.yandex.net/get-altay/9776062/2a0000018dc56c268660b407ddfae958ecc4/XXL_height"
+                        class="rounded-xl shadow-lg w-full h-[300px] object-cover" />
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <img src="https://avatars.mds.yandex.net/get-altay/9776062/2a0000018dc56c268660b407ddfae958ecc4/XXL_height"
+                        class="rounded-xl shadow-lg w-full h-[300px] object-cover" />
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1200"
+                        class="rounded-xl shadow-lg w-full h-[300px] object-cover" />
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <section id="contact" class="py-16 bg-[#6f8567] text-white">
+        <div class=" mx-auto px-6 grid md:grid-cols-3 gap-6 items-start">
+            <div>
+                <h3 class="font-alumni text-5xl">NATUROPATHIC CLINIC</h3>
+                <p class="font-alumni text-2xl mt-2">Healing through nature, guided by science.</p>
+            </div>
+
+            <div>
+                <h4 class="font-alumni text-5xl">CONTACT</h4>
+                <p class="font-alumni  text-xl mt-2">📞 +91 99999 99999</p>
+                <p class="font-alumni text-xl">📧 support@naturopathicclinic.com</p>
+            </div>
+
+            <div>
+                <h4 class="font-alumni text-5xl">ADDRESS</h4>
+                <p class="font-alumni mt-2 text-xl">Hzaribagh, jharkhand</p>
+            </div>
+        </div>
+
+        <footer class="mt-8 text-center  text-sm opacity-90">© 2025 Naturopathic Clinic. All rights reserved.</footer>
+    </section>
+
+    </main>
+
+    <!-- floating WhatsApp button -->
+    <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="whatsapp-btn"
+        aria-label="Chat on WhatsApp">
+        <img class="h-7"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/768px-WhatsApp.svg.png?20220228223904"
+            alt="">
+        <span class="font-alumni text-xl">Chat</span>
+    </a>
+
+    <!-- small helpful scripts -->
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Simple scroll reveal for elements with .reveal
+        const toReveal = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    // optional: unobserve so animation runs once
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        toReveal.forEach(el => io.observe(el));
+
+        // Smooth scroll offset for fixed header
+        // When clicking internal links, offset by header height
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href').slice(1);
+                if (!targetId) return;
+                const el = document.getElementById(targetId);
+                if (el) {
+                    e.preventDefault();
+                    const headerOffset = document.querySelector('header').offsetHeight + 12;
+                    const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
+                    const offsetPosition = elementPosition - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                    // close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Tiny form-handler (client-side only)
+        const form = document.getElementById('appointmentForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // show simple success message
+                alert('Thank you! Your appointment request was submitted. We will contact you soon.');
+                form.reset();
+            });
+        }
+    </script>
+
+</body>
+
+</html>
